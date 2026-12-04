@@ -7,8 +7,8 @@ import React from 'react'
 export const FB_VIDEO_URL = /^https:\/\/((www|m|web)\.)?(facebook\.com\/(reels?\/|watch\/?(live\/)?\?([^#]*&)?v=|share\/[rv]\/|[^/?#]+\/videos\/|video\.php\?)|fb\.watch\/)\S+$/i
 const isReel = (url) => /facebook\.com\/(reels?\/|share\/r\/)/i.test(url || '')
 
-const Preview = ({value}) => {
-  const url = value && value.url
+// Preview components receive the values chosen in `preview.select` as props
+const Preview = ({url}) => {
   if (!url || !FB_VIDEO_URL.test(url)) {
     return <div style={{padding: '1em'}}>Facebook: lipește linkul unui video sau reel</div>
   }
@@ -46,7 +46,9 @@ export default {
   preview: {
     select: {
       url: 'url'
-    },
-    component: Preview
+    }
+  },
+  components: {
+    preview: Preview
   }
 }

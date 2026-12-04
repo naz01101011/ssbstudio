@@ -1,2 +1,9 @@
 # dependencies
 node_modules
+
+# build output (`sanity build`); Netlify builds it
+dist
+.sanity
+
+# logs
+*.log
