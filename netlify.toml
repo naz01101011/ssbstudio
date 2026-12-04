@@ -1,8 +1,10 @@
 [build]
-  # If Netlify's build cache still holds the Sanity Studio v2 packages
-  # (@sanity/core exists only there), they clash with Sanity 6: reinstall
-  # from scratch once. Later builds cache the new packages and skip this.
-  command = "if [ -d node_modules/@sanity/core ]; then rm -rf node_modules && yarn install --frozen-lockfile; fi && yarn build"
+  # Netlify's build cache held the Sanity Studio v2 packages, and installing
+  # on top of them left old files inside @sanity/cli that break `sanity build`
+  # ("CLI config cannot be loaded"). So: one clean install, marked by a file
+  # in node_modules; cached builds that have the marker skip straight to the
+  # build. (Rename the marker to force a clean install again.)
+  command = "if [ ! -f node_modules/.clean-install-sanity6 ]; then rm -rf node_modules && yarn install --frozen-lockfile && touch node_modules/.clean-install-sanity6; fi && yarn build"
   publish = "dist"
 
 # The studio is a single-page app: every path serves index.html
