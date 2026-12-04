@@ -19,6 +19,19 @@ export default {
       }
     },
     {
+      name: 'role',
+      type: 'string',
+      title: 'Funcție',
+      description: 'Apare pe pagina Echipa și în datele pentru Google, ex. „Redactor”, „Redactor-șef”'
+    },
+    {
+      name: 'onTeamPage',
+      type: 'boolean',
+      title: 'Apare pe pagina Echipa',
+      description: 'Bifează doar pentru membrii redacției care sunt de acord să fie listați public (stiridesibiu.ro/echipa)',
+      initialValue: false
+    },
+    {
       name: 'image',
       type: 'mainImage',
       title: 'Poza'
@@ -32,7 +45,7 @@ export default {
   preview: {
     select: {
       title: 'name',
-      subtitle: 'slug.current',
+      subtitle: 'role',
       media: 'image'
     }
   }
