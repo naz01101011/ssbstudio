@@ -1,5 +1,8 @@
 [build]
-  command = "yarn build"
+  # If Netlify's build cache still holds the Sanity Studio v2 packages
+  # (@sanity/core exists only there), they clash with Sanity 6: reinstall
+  # from scratch once. Later builds cache the new packages and skip this.
+  command = "if [ -d node_modules/@sanity/core ]; then rm -rf node_modules && yarn install --frozen-lockfile; fi && yarn build"
   publish = "dist"
 
 # The studio is a single-page app: every path serves index.html
