@@ -117,14 +117,15 @@ export default {
             slug: 'slug',
             media: 'mainImage'
         },
-        prepare({ title = 'No title', publishedAt, slug = {}, media }) {
-            const dateSegment = format(publishedAt, 'YYYY/MM')
-            const path = `/${dateSegment}/${slug.current}/`
-            return {
-                title,
-                media,
-                subtitle: publishedAt ? path : 'Missing publishing date'
-            }
+        // Subtitle: the publication date, or - for an article without one -
+        // that it is a page (like Politica de cookies, Despre noi): such
+        // articles never appear in the news lists, archive or sitemap.
+        prepare({ title = 'Fără titlu', publishedAt, slug = {}, media }) {
+            const date = publishedAt ? new Date(publishedAt) : null
+            const subtitle = date && !Number.isNaN(date.getTime())
+                ? format(date, 'd.M.yyyy HH:mm')
+                : `Pagină fără dată (/${slug.current || '…'})`
+            return { title, media, subtitle }
         }
     }
 }

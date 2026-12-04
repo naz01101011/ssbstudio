@@ -2,7 +2,7 @@ export default {
   name: 'siteSettings',
   type: 'document',
   title: 'Setari',
-  __experimental_actions: ['update', /* 'create', 'delete', */ 'publish'],
+  // A single document: it can't be created or deleted (sanity.config.jsx)
   fields: [
     {
       name: 'title',
