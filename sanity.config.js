@@ -51,10 +51,14 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
-    // Not in "create new": "Setări" (a single document) and the media
-    // library's own types (made in its Media tool)
+    // Not in "create new": "Setări" (a single document), the old categories
+    // (now fixed in code: schemas/categories.js) and the media library's own
+    // types (made in its Media tool)
     templates: (templates) =>
-      templates.filter(({schemaType}) => !SINGLETONS.includes(schemaType) && !schemaType.startsWith('media.')),
+      templates.filter(
+        ({schemaType}) =>
+          !SINGLETONS.includes(schemaType) && schemaType !== 'category' && !schemaType.startsWith('media.'),
+      ),
   },
 
   document: {
