@@ -1,4 +1,5 @@
 import { format } from 'date-fns'
+import { CATEGORIES, categoryTitle } from '../categories'
 
 export default {
     name: 'post',
@@ -26,6 +27,25 @@ export default {
             type: 'datetime',
             title: 'Data publicarii',
             description: 'Data publicarii poate fi folosita si pentru a programa o publicare in viitor'
+        },
+        {
+            // One of the five fixed categories (schemas/categories.js). Needed
+            // for every dated article; pages (no date) have none.
+            name: 'category',
+            type: 'string',
+            title: 'Categorie',
+            description: 'Subiectul principal al articolului. ' +
+                CATEGORIES.map((c) => `${c.title}: ${c.description}.`).join(' '),
+            options: {
+                list: CATEGORIES.map(({ title, value }) => ({ title, value })),
+                layout: 'radio'
+            },
+            // A warning until the existing articles are classified; then an
+            // error (TODO.md, Categories)
+            validation: (Rule) =>
+                Rule.custom((value, { document }) =>
+                    !document?.publishedAt || value ? true : 'Alege categoria articolului'
+                ).warning()
         },
         {
             name: 'pinned',
@@ -62,9 +82,13 @@ export default {
             ]
         },
         {
+            // The old categories (references to "category" documents, e.g.
+            // "Arhiva"); replaced by `category` above, kept until the site no
+            // longer reads them
             name: 'categories',
             type: 'array',
-            title: 'Categorie',
+            title: 'Categorie (veche)',
+            hidden: true,
             of: [
                 {
                     type: 'reference',
@@ -115,15 +139,17 @@ export default {
             title: 'title',
             publishedAt: 'publishedAt',
             slug: 'slug',
+            category: 'category',
             media: 'mainImage'
         },
         // Subtitle: the publication date, or - for an article without one -
         // that it is a page (like Politica de cookies, Despre noi): such
         // articles never appear in the news lists, archive or sitemap.
-        prepare({ title = 'Fără titlu', publishedAt, slug = {}, media }) {
+        // A dated article also shows its category, or that it has none yet.
+        prepare({ title = 'Fără titlu', publishedAt, slug = {}, category, media }) {
             const date = publishedAt ? new Date(publishedAt) : null
             const subtitle = date && !Number.isNaN(date.getTime())
-                ? format(date, 'd.M.yyyy HH:mm')
+                ? `${format(date, 'd.M.yyyy HH:mm')} · ${categoryTitle(category) || 'fără categorie'}`
                 : `Pagină fără dată (/${slug.current || '…'})`
             return { title, media, subtitle }
         }
